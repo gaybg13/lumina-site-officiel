@@ -12,11 +12,11 @@
   <link rel="icon" href="https://raw.githubusercontent.com/gaybg13/Choeur-Lumina-APP-WEB/main/public/icons/icon-512.png">
   <link rel="preload" as="image" href="https://raw.githubusercontent.com/gaybg13/Choeur-Lumina-APP-WEB/main/public/choeur-lumina-groupe-hero.jpg">
   <link rel="stylesheet" href="/premium.css?v=20261008-11">
-  <link rel="stylesheet" href="/lumina-accueil.css?v=1">
 <link rel="canonical" href="https://choeurlumina.fr/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Chœur Lumina","alternateName":"Choeur Lumina","url":"https://choeurlumina.fr/","description":"Ensemble vocal basé à Lille, proposant des prestations musicales pour mariages, cérémonies, concerts et événements dans les Hauts-de-France.","genre":["Gospel","Musique chorale","Chant liturgique"],"areaServed":[{"@type":"City","name":"Lille"},{"@type":"AdministrativeArea","name":"Hauts-de-France"}]}</script>
+  <link rel="stylesheet" href="/lumina-presentation.css?v=20261208-02">
 </head>
-<body>
+<body data-lumina-page="accueil">
   <header class="site-header">
   <a class="brand" href="/?v=20261008-09" aria-label="Chœur Lumina, accueil">
     <span class="brand-art"><img src="https://raw.githubusercontent.com/gaybg13/Choeur-Lumina-APP-WEB/main/public/icons/icon-512.png" alt="Logo officiel du Chœur Lumina" width="104" height="104"></span>
@@ -64,26 +64,9 @@
       <a href="/prestations/"><span class="item-icon" aria-hidden="true">✧</span><span><strong>Cérémonies</strong><small>Du recueillement à la joie</small></span><span class="item-arrow" aria-hidden="true">↗</span></a>
       <a href="/prestations/"><span class="item-icon" aria-hidden="true">♧</span><span><strong>Événements privés</strong><small>Un temps fort pour votre réception</small></span><span class="item-arrow" aria-hidden="true">↗</span></a>
     </div>
-    <section class="lumina-live" aria-labelledby="lumina-live-title">
-      <header class="lumina-live-heading">
-        <p>LA VIE DU CHŒUR</p>
-        <h2 id="lumina-live-title">Retrouvons-nous <em>en musique.</em></h2>
-      </header>
-      <div class="lumina-live-grid">
-        <section class="lumina-live-panel lumina-live-next" aria-labelledby="lumina-next-title">
-          <h3 id="lumina-next-title">Prochain rendez-vous</h3>
-          <div id="lumina-next"><p>Pas encore de date publique annoncée. Retrouvez les prochaines dates dans notre agenda.</p></div>
-          <a class="lumina-live-link" href="/evenements/#agenda">Voir l’agenda <span aria-hidden="true">→</span></a>
-        </section>
-        <section class="lumina-live-panel" aria-labelledby="lumina-news-title">
-          <h3 id="lumina-news-title">À la une</h3>
-          <div id="lumina-news">
-            <p>Retrouvez ici les nouvelles du chœur.</p><a class="lumina-live-link" href="/choeur/">Découvrir le chœur <span aria-hidden="true">→</span></a>
-          </div>
-        </section>
-      </div>
-      <p class="lumina-live-review">Vous nous avez déjà écoutés ? <a href="/avis/">Laissez votre avis <span aria-hidden="true">★</span></a></p>
-    </section>
+    <div style="padding:24px clamp(24px,6vw,100px);background:#f9f4ea;text-align:center;color:#172943;font-size:13px"><p style="margin:0 0 8px;font-weight:700">Né à Lille en avril 2026</p>
+      Vous nous avez déjà écoutés ? <a href="/avis/" style="font-weight:700;text-decoration:underline;text-underline-offset:4px">Laissez votre avis ★</a>
+    </div>
   </main>
   <script>
     const toggle = document.querySelector('.menu-toggle');
@@ -98,5 +81,5 @@
       toggle.setAttribute('aria-expanded', 'false');
     }));
   </script>
-<script src="/cms-content.js?v=20261208-01" defer></script></body>
+<script src="/cms-content.js?v=20261009-01" defer></script></body>
 </html>

@@ -1,0 +1,119 @@
+/* Identité visuelle commune, avec une composition propre à chaque page. */
+[data-lumina-page]{
+  --lumina-ink:#152746;
+  --lumina-gold:#9b6c23;
+  --lumina-gold-light:#f1d39d;
+  --lumina-paper:#fffdf9;
+  --lumina-line:#e4d4b8;
+  --lumina-radius:clamp(12px,1.35vw,22px);
+  --lumina-shadow:0 12px 32px rgb(21 39 70 / .08);
+}
+[data-lumina-page] main h1,[data-lumina-page] main h2{text-wrap:balance}
+[data-lumina-page] main p{text-wrap:pretty}
+[data-lumina-page] main :is(a,button,input,select,textarea):focus-visible{
+  outline:2px solid #a87a31;outline-offset:4px;
+}
+[data-lumina-page] .site-menu a:focus-visible,
+[data-lumina-page] .menu-toggle:focus-visible{outline:2px solid #9b6c23;outline-offset:3px}
+[data-lumina-page] .site-menu a[aria-current="page"]:not(.contact-link){
+  color:#785117;text-decoration-thickness:2px;text-decoration-color:#c49a54;
+}
+[data-lumina-page] main [id]{scroll-margin-top:1.75rem}
+[data-lumina-page] main :is(.intro-aside,.gathering-card,.offer-card,.event-card,.cms-partner-card,.avis-form-panel,.contact-form){
+  border-radius:var(--lumina-radius);
+  box-shadow:var(--lumina-shadow);
+}
+[data-lumina-page] main :is(.offer-card,.event-card,.cms-partner-card):focus-within{border-color:#b9904e}
+[data-lumina-page] main :is(.offer-card,.event-card,.cms-partner-card){
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  [data-lumina-page] main :is(.offer-card,.event-card:has(a),.cms-partner-card:has(a)):hover{
+    transform:translateY(-3px);box-shadow:0 16px 36px rgb(21 39 70 / .12);border-color:#b9904e;
+  }
+}
+
+/* Accueil : la photo et le titre donnent le ton. */
+[data-lumina-page="accueil"] .hero{
+  background:radial-gradient(ellipse at 93% 20%,#f3e5cd,transparent 58%),
+    radial-gradient(ellipse at 7% 97%,#f7ecd9,transparent 42%),#fffdf9;
+}
+[data-lumina-page="accueil"] .hero h1 em{color:var(--lumina-gold)}
+[data-lumina-page="accueil"] .discover-strip{background:linear-gradient(112deg,#11233f,#203757)}
+[data-lumina-page="accueil"] .discover-strip a{min-height:44px}
+@media (min-width:751px){[data-lumina-page="accueil"] .hero{min-height:clamp(450px,64svh,710px)}}
+
+/* Le chœur : une lecture plus éditoriale autour de l’identité et du répertoire. */
+[data-lumina-page="choeur"] .intro-aside{border-inline-start:3px solid #bf9858}
+[data-lumina-page="choeur"] .music-universes{
+  background:linear-gradient(122deg,#fffdfa 25%,#f5eddf);align-items:start;
+}
+[data-lumina-page="choeur"] .music-content p{max-width:62ch}
+[data-lumina-page="choeur"] .gathering-card{border-top:3px solid #c9a46e}
+
+/* Prestations : quatre entrées repérables, puis le détail des formules. */
+[data-lumina-page="prestations"] .offers{background:linear-gradient(175deg,#f6efe3,#fffcf6)}
+[data-lumina-page="prestations"] .offer-card{border-top:3px solid #d5b684}
+[data-lumina-page="prestations"] .offer-card :is(h3,p){max-width:50ch}
+[data-lumina-page="prestations"] .offer-card p{font-size:.92rem}
+[data-lumina-page="prestations"] .wedding-options-grid>article{border-radius:12px}
+
+/* Événements : l’agenda reste le point focal, sur sa page uniquement. */
+[data-lumina-page="evenements"] .events-plan{
+  background:linear-gradient(155deg,#f4ebdc,#fffcf7 67%);
+}
+[data-lumina-page="evenements"] .event-card{background:#fffdf9;border-top:3px solid #c7a268}
+[data-lumina-page="evenements"] .event-card p{font-size:.92rem}
+[data-lumina-page="evenements"] .event-card .cms-event-details{color:#755123}
+[data-lumina-page="evenements"] .card-symbol{
+  display:grid;place-items:center;inline-size:42px;block-size:42px;
+  border-radius:50%;background:#f2e4ca;color:#69491c;
+}
+
+/* Partenaires : contraste de scène au-dessus d’une zone de lecture claire. */
+[data-lumina-page="partenaires"] .inner-hero{
+  background:radial-gradient(ellipse at 92% 18%,#32496a,transparent 60%),
+    linear-gradient(125deg,#10213b,#142b4c);
+}
+[data-lumina-page="partenaires"] .partners .two-col>div:last-child{
+  padding-inline-start:clamp(14px,3vw,34px);border-inline-start:2px solid #d2b37f;
+}
+[data-lumina-page="partenaires"] .partner-placeholder.cms-partner-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+}
+
+/* Avis : distinguer la lecture des retours et le formulaire. */
+[data-lumina-page="avis"] .avis-hero{background:linear-gradient(118deg,#fffdfa 25%,#f3e7d3)}
+[data-lumina-page="avis"] .avis-form-panel{border:1px solid var(--lumina-line);border-top:3px solid #c7a268}
+[data-lumina-page="avis"] .reviews-list article{border-radius:12px}
+
+/* Contact : guidage visuel dès qu’on entre dans le formulaire. */
+[data-lumina-page="contact"] .inner-hero{
+  background:radial-gradient(ellipse at 92% 14%,#3b5271,transparent 57%),
+    linear-gradient(120deg,#10213b,#142b4c);
+}
+[data-lumina-page="contact"] .contact-form{
+  padding:clamp(16px,3vw,34px);background:#fffdf9;border:1px solid var(--lumina-line);
+}
+[data-lumina-page="contact"] .contact-form:focus-within{border-color:#b19057}
+[data-lumina-page="contact"] .contact-form :is(input,textarea,select){max-width:100%;font-size:1rem}
+
+@keyframes lumina-title-in{from{transform:translateY(8px);opacity:.85}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  [data-lumina-page]:not([data-lumina-page="accueil"]) main h1:not(.reveal){
+    animation:lumina-title-in .45s cubic-bezier(.22,.61,.36,1) both;
+  }
+}
+@media (max-width:750px){
+  [data-lumina-page] main :is(.offer-card,.event-card,.gathering-card,.avis-form-panel,.contact-form){min-width:0}
+  [data-lumina-page="accueil"] .hero h1{white-space:normal}
+  [data-lumina-page="accueil"] .hero-actions .button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  [data-lumina-page] main *,[data-lumina-page] main *::before,[data-lumina-page] main *::after{
+    animation:none!important;transition:none!important;
+  }
+  [data-lumina-page] main .reveal{opacity:1;transform:none}
+  [data-lumina-page] main :is(.offer-card,.event-card,.cms-partner-card):hover{transform:none}
+}

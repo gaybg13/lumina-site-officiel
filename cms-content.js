@@ -94,89 +94,20 @@
       }
     }
   };
-  const parisDay = (date = new Date()) => {
-    const parts = new Intl.DateTimeFormat("fr-FR", {
-      timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit"
-    }).formatToParts(date);
-    const get = type => parts.find(part => part.type === type).value;
-    return [get("year"), get("month"), get("day")].join("-");
-  };
   const dateLabel = (iso) => {
     const day = typeof iso === "string" ? iso.slice(0, 10) : "";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
-    const date = new Date(day + "T12:00:00Z");
-    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== day) return null;
-    return { day, label: new Intl.DateTimeFormat("fr-FR", {
-      timeZone: "Europe/Paris", day: "numeric", month: "long", year: "numeric"
-    }).format(date) };
-  };
-  const timeSort = (raw) => {
-    const m = typeof raw === "string" && raw.trim().match(/^(\d{1,2})\s*[:h]\s*(\d{2})$/i);
-    if (!m || +m[1] > 23 || +m[2] > 59) return 1440;
-    return +m[1] * 60 + +m[2];
-  };
-  const upcomingEvents = (entries, current = parisDay()) => {
-    if (!Array.isArray(entries)) return [];
-    return entries.flatMap(e => {
-      const date = e?.publie === true && dateLabel(e.date);
-      return date && date.day >= current ? [{ ...e, day: date.day, label: date.label }] : [];
-    }).sort((a,b) => a.day.localeCompare(b.day) || timeSort(a.heure) - timeSort(b.heure));
-  };
-  const homeLink = (href, label) => {
-    const link = document.createElement("a");
-    link.className = "lumina-live-link";
-    link.href = href;
-    link.textContent = label;
-    return link;
-  };
-  const renderHomeAgenda = (entries) => {
-    const holder = q("#lumina-next");
-    const e = upcomingEvents(entries)[0];
-    if (!holder || !e) return;
-    const article = document.createElement("article");
-    const date = document.createElement("time");
-    date.className = "lumina-live-time";
-    date.dateTime = e.day;
-    date.textContent = [e.label, e.heure].filter(Boolean).join(" · ");
-    const title = document.createElement("h4");
-    title.textContent = e.titre || "Rendez-vous du Chœur Lumina";
-    const place = document.createElement("p");
-    place.textContent = [e.lieu, e.description].filter(v => typeof v === "string" && v.trim()).join(" · ");
-    article.append(date, title);
-    if (place.textContent) article.append(place);
-    const href = safeUrl(e.lien);
-    if (href) article.append(homeLink(href, "Informations pratiques"));
-    holder.replaceChildren(article);
-  };
-  const renderHomeNews = (entries) => {
-    const holder = q("#lumina-news");
-    if (!holder || !Array.isArray(entries)) return;
-    const current = parisDay();
-    const news = entries.flatMap(e => {
-      const date = e?.publie === true && dateLabel(e.date);
-      return date && date.day <= current && typeof e.titre === "string" && e.titre.trim()
-        ? [{ ...e, day: date.day }] : [];
-    }).sort((a,b) => b.day.localeCompare(a.day)).slice(0,3);
-    if (!news.length) return;
-    holder.replaceChildren(...news.map(e => {
-      const article = document.createElement("article");
-      const title = document.createElement("h4");
-      title.textContent = e.titre;
-      article.append(title);
-      if (typeof e.texte === "string" && e.texte.trim()) {
-        const p = document.createElement("p");
-        p.textContent = e.texte;
-        article.append(p);
-      }
-      const href = safeUrl(e.lien);
-      if (href) article.append(homeLink(href, typeof e.libelle === "string" && e.libelle.trim() ? e.libelle : "En savoir plus"));
-      return article;
-    }));
+    const date = new Date(day + "T12:00:00");
+    if (!Number.isFinite(date.getTime())) return null;
+    return { day, label: new Intl.DateTimeFormat("fr-FR", {day:"numeric",month:"long",year:"numeric"}).format(date) };
   };
   const renderAgenda = (entries) => {
     const list = q(".events-cards");
-    if (!list) return;
-    const upcoming = upcomingEvents(entries);
+    if (!list || !Array.isArray(entries)) return;
+    const today = new Date();
+    const current = [today.getFullYear(), String(today.getMonth()+1).padStart(2,"0"), String(today.getDate()).padStart(2,"0")].join("-");
+    const upcoming = entries.filter(e => e && e.publie === true && dateLabel(e.date) && String(e.date).slice(0,10) >= current)
+      .sort((a,b) => String(a.date).localeCompare(String(b.date)));
     if (!upcoming.length) return;
     const cards = upcoming.map(e => {
       const card = document.createElement("article");
@@ -188,7 +119,6 @@
         img.src = poster;
         img.alt = "Visuel de l'événement " + (e.titre || "");
         img.loading = "lazy";
-        img.decoding = "async";
         card.append(img);
       }
       const h3 = document.createElement("h3");
@@ -261,12 +191,7 @@
     const slug = slugByPath[pathname];
     if (!slug) return;
     load(slug).then(data => render[slug](data)).catch(err => console.warn("Contenu Lumina :", err.message));
-    if (slug === "accueil" || slug === "evenements") {
-      load("agenda").then(slug === "accueil" ? renderHomeAgenda : renderAgenda)
-        .catch(err => console.warn("Agenda Lumina :", err.message));
-    }
-    if (slug === "accueil") load("actualites").then(renderHomeNews)
-      .catch(err => console.warn("Actualités Lumina :", err.message));
+    if (slug === "evenements") load("agenda").then(renderAgenda).catch(err => console.warn("Agenda Lumina :",err.message));
     if (slug === "partenaires") load("organisations").then(renderPartners).catch(err => console.warn("Partenaires Lumina :",err.message));
   });
 })();
